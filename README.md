@@ -1,6 +1,6 @@
-# Naksh Developers — Karjat
+# Naqsh Developers — Karjat
 
-Premium English website for **Naksh Developers** — 1 & 2 BHK residences opposite Hanuman Mandir, Patil Ali, Karjat (2-minute walk from Karjat Railway Station).
+Premium English website for **Naqsh Developers** — 1 & 2 BHK residences opposite Hanuman Mandir, Patil Ali, Karjat (2-minute walk from Karjat Railway Station).
 
 Live: https://naksh-developers.vercel.app
 

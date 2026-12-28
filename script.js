@@ -1,4 +1,4 @@
-/* Naksh Developers — interactions: mouse shine, tilt, reveal, counters, form→WhatsApp */
+/* Naqsh Developers — interactions: mouse shine, tilt, reveal, counters, form→WhatsApp */
 (function () {
   "use strict";
   const $ = (s, c) => (c || document).querySelector(s);
@@ -155,7 +155,7 @@
     if (name.length < 2 || phone.length !== 10) { err.hidden = false; err.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
     err.hidden = true;
     const text =
-      `Hello Naksh Developers, I am ${name}.\n` +
+      `Hello Naqsh Developers, I am ${name}.\n` +
       `I would like details about your ${selectedConfig} flat in Karjat (Patil Ali, opp. Hanuman Mandir) and to book a site visit.\n` +
       `My mobile: ${phone}` + (msg ? `\nMessage: ${msg}` : "");
     open(`https://wa.me/919867439449?text=${encodeURIComponent(text)}`, "_blank");
