@@ -126,7 +126,7 @@
   /* ── Gallery lightbox ── */
   const lb = $("#lightbox"), lbImg = $("#lbImg");
   if (lb && lbImg) {
-    $$(".g-item").forEach((btn) => btn.addEventListener("click", () => {
+    $$(".g-item, .broch-page").forEach((btn) => btn.addEventListener("click", () => {
       lbImg.src = btn.dataset.full; lb.hidden = false; document.body.style.overflow = "hidden";
     }));
     const closeLb = () => { lb.hidden = true; document.body.style.overflow = ""; };

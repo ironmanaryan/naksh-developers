@@ -444,6 +444,20 @@ button{font-family:inherit;cursor:pointer}
 .insta-handle-link{color:var(--gold-deep);font-weight:800}
 .insta-handle-link:hover{text-decoration:underline}
 
+/* ── Brochure highlight + area badge + brochure map ── */
+.area-badge{display:inline-flex;align-items:center;gap:7px;background:linear-gradient(135deg,var(--green-2),var(--green));color:var(--gold-2);padding:9px 16px;border-radius:8px;font-weight:800;font-size:.92rem;border:1px solid rgba(255,176,102,.5)}
+.area-badge .icon{width:15px;height:15px}
+.broch-pages{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;position:relative;z-index:2}
+.broch-page{position:relative;border:0;padding:0;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 12px 30px rgba(6,35,26,.12);border:1px solid var(--line)}
+.broch-page img{width:100%;height:250px;object-fit:cover;object-position:top;transition:transform .6s ease;display:block}
+.broch-page:hover img{transform:scale(1.06)}
+.broch-page span{display:block;padding:10px 12px;font-size:.8rem;font-weight:800;color:var(--green);text-align:left;line-height:1.35;border-top:1px solid var(--line)}
+.broch-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px;position:relative;z-index:2}
+.broch-map-frame{background:#fff;padding:8px;border-radius:12px;border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden}
+.broch-map-frame img{width:100%;max-height:420px;object-fit:cover;object-position:top;border-radius:8px;display:block}
+@media(max-width:1060px){.broch-pages{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.broch-pages{grid-template-columns:repeat(2,1fr);gap:10px}.broch-page img{height:170px}.broch-map-frame img{max-height:300px}}
+
 /* responsive */
 @media(max-width:1060px){
   .nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;padding:16px 6% 22px;gap:4px;border-bottom:3px solid var(--gold);box-shadow:0 24px 40px rgba(6,35,26,.18)}
