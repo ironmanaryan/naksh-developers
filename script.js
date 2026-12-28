@@ -102,14 +102,16 @@
 
   /* ── Mobile nav ── */
   const burger = $("#burger"), navLinks = $("#navLinks");
-  burger.addEventListener("click", () => {
-    const open = navLinks.classList.toggle("open");
-    burger.classList.toggle("open", open);
-    burger.setAttribute("aria-expanded", open);
-  });
-  $$("a", navLinks).forEach((a) => a.addEventListener("click", () => {
-    navLinks.classList.remove("open"); burger.classList.remove("open");
-  }));
+  if (burger && navLinks) {
+    burger.addEventListener("click", () => {
+      const open = navLinks.classList.toggle("open");
+      burger.classList.toggle("open", open);
+      burger.setAttribute("aria-expanded", open);
+    });
+    $$("a", navLinks).forEach((a) => a.addEventListener("click", () => {
+      navLinks.classList.remove("open"); burger.classList.remove("open");
+    }));
+  }
 
   /* ── FAQ accordion ── */
   $$(".faq-item").forEach((item) => {
@@ -123,13 +125,16 @@
 
   /* ── Gallery lightbox ── */
   const lb = $("#lightbox"), lbImg = $("#lbImg");
-  $$(".g-item").forEach((btn) => btn.addEventListener("click", () => {
-    lbImg.src = btn.dataset.full; lb.hidden = false; document.body.style.overflow = "hidden";
-  }));
-  const closeLb = () => { lb.hidden = true; document.body.style.overflow = ""; };
-  $("#lbClose").addEventListener("click", closeLb);
-  lb.addEventListener("click", (e) => { if (e.target === lb) closeLb(); });
-  addEventListener("keydown", (e) => { if (e.key === "Escape" && !lb.hidden) closeLb(); });
+  if (lb && lbImg) {
+    $$(".g-item").forEach((btn) => btn.addEventListener("click", () => {
+      lbImg.src = btn.dataset.full; lb.hidden = false; document.body.style.overflow = "hidden";
+    }));
+    const closeLb = () => { lb.hidden = true; document.body.style.overflow = ""; };
+    const lbClose = $("#lbClose");
+    if (lbClose) lbClose.addEventListener("click", closeLb);
+    lb.addEventListener("click", (e) => { if (e.target === lb) closeLb(); });
+    addEventListener("keydown", (e) => { if (e.key === "Escape" && !lb.hidden) closeLb(); });
+  }
 
   /* ── Enquiry form → WhatsApp (9867439449) ── */
   let selectedConfig = "1 BHK";
@@ -138,15 +143,30 @@
     pill.classList.add("active");
     selectedConfig = pill.dataset.config;
   }));
-  /* Flat-card buttons pre-select config + scroll to form */
+  /* Restore config chosen on another page (multi-page site) */
+  try {
+    const saved = sessionStorage.getItem("naqsh-config");
+    if (saved) {
+      selectedConfig = saved;
+      $$(".pill").forEach((p) => p.classList.toggle("active", p.dataset.config === saved));
+      sessionStorage.removeItem("naqsh-config");
+    }
+  } catch (err) { /* storage unavailable */ }
+  /* Flat-card buttons: scroll to form here, or go to contact page */
   $$(".btn-enquire").forEach((b) => b.addEventListener("click", () => {
     selectedConfig = b.dataset.config;
-    $$(".pill").forEach((p) => p.classList.toggle("active", p.dataset.config === selectedConfig));
-    $("#contact").scrollIntoView({ behavior: "smooth" });
-    setTimeout(() => $("#fName").focus({ preventScroll: true }), 700);
+    if ($("#enquiryForm")) {
+      $$(".pill").forEach((p) => p.classList.toggle("active", p.dataset.config === selectedConfig));
+      $("#enquiryForm").scrollIntoView({ behavior: "smooth", block: "center" });
+      setTimeout(() => { const f = $("#fName"); if (f) f.focus({ preventScroll: true }); }, 700);
+    } else {
+      try { sessionStorage.setItem("naqsh-config", selectedConfig); } catch (err) {}
+      location.href = "contact.html";
+    }
   }));
 
-  $("#enquiryForm").addEventListener("submit", (e) => {
+  const enquiryForm = $("#enquiryForm");
+  if (enquiryForm) enquiryForm.addEventListener("submit", (e) => {
     e.preventDefault();
     const name = $("#fName").value.trim();
     const phone = $("#fPhone").value.replace(/\D/g, "").replace(/^91(?=\d{10}$)/, "");
@@ -161,5 +181,8 @@
     open(`https://wa.me/919867439449?text=${encodeURIComponent(text)}`, "_blank");
   });
   /* live-clear error */
-  ["fName", "fPhone"].forEach((id) => $("#" + id).addEventListener("input", () => { $("#formError").hidden = true; }));
+  if (enquiryForm) ["fName", "fPhone"].forEach((id) => {
+    const el = $("#" + id);
+    if (el) el.addEventListener("input", () => { const er = $("#formError"); if (er) er.hidden = true; });
+  });
 })();
