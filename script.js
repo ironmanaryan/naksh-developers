@@ -155,9 +155,9 @@
     if (name.length < 2 || phone.length !== 10) { err.hidden = false; err.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
     err.hidden = true;
     const text =
-      `नमस्कार, मी ${name}.\n` +
-      `मला कर्जत येथील नक्ष डेव्हलपर्सचा ${selectedConfig} फ्लॅटबद्दल चौकशी करायची आहे.\n` +
-      `माझा मोबाईल: ${phone}` + (msg ? `\nसंदेश: ${msg}` : "");
+      `Hello Naksh Developers, I am ${name}.\n` +
+      `I would like details about your ${selectedConfig} flat in Karjat (Patil Ali, opp. Hanuman Mandir) and to book a site visit.\n` +
+      `My mobile: ${phone}` + (msg ? `\nMessage: ${msg}` : "");
     open(`https://wa.me/919867439449?text=${encodeURIComponent(text)}`, "_blank");
   });
   /* live-clear error */

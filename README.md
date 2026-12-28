@@ -1,27 +1,23 @@
-# नक्ष डेव्हलपर्स — Naksh Developers, Karjat
+# Naksh Developers — Karjat
 
-Professional real-estate website for **Naksh Developers** — 1 BHK & 2 BHK flats at Patil Aali, Karjat (in front of Hanuman Mandir, 2-min walk from Karjat Railway Station).
+Premium English website for **Naksh Developers** — 1 & 2 BHK residences opposite Hanuman Mandir, Patil Ali, Karjat (2-minute walk from Karjat Railway Station).
+
+Live: https://naksh-developers.vercel.app
 
 ## Sections
-- Hero with parallax, mouse-spotlight shine & floating info cards
-- About + animated stats
-- 1 BHK / 2 BHK cards (hover shine + 3D tilt)
-- Amenities, Gallery (lightbox), Location (Google Maps embed)
-- FAQ accordion, Enquiry form → opens WhatsApp (9867439449) with prefilled message
+- Cinematic hero with parallax, mouse spotlight, floating info cards
+- About the developer + animated stats
+- Lifestyle band, 1 BHK / 2 BHK residences with spec pills
+- Amenities (9), Why Karjat (6 reasons), Gallery with lightbox
+- Location advantages + Google Maps embed
+- "How to book" in 4 steps, FAQ accordion
+- Enquiry form → WhatsApp (9867439449) with prefilled message
 - Click-to-call: 9867439449 · 7773941999 · 9028347799
 
-## Tech
-Plain HTML / CSS / JS — no build step. Fonts: Baloo 2 + Mukta (Devanagari), Fraunces + Manrope.
-Effects: cursor-follow glow, card mouse-shine sweep, 3D tilt, scroll-reveal, counters, marquee.
+## Design
+Deep emerald + champagne gold on ivory. Fraunces (display serif) + Manrope.
+Effects: cursor-follow glow, mouse shine sweeps, 3D tilt, scroll-reveal, counters, marquee.
 
-## Run locally
-```bash
-npx serve .
-# or just open index.html
-```
-
-## Deploy (Vercel)
-```bash
-vercel --prod
-```
-Every push to `main` on GitHub auto-deploys if the repo is connected in Vercel.
+## Tech / Deploy
+Plain HTML/CSS/JS, no build step. Pushes to `main` on GitHub auto-deploy on Vercel.
+Manual: `vercel --prod`
