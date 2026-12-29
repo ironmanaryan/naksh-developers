@@ -7,15 +7,17 @@
   /* ── Year ── */
   $("#year").textContent = new Date().getFullYear();
 
-  /* ── Cursor glow follows mouse ── */
+  /* ── Cursor glow follows mouse (desktop only) ── */
   const glow = $("#cursorGlow");
-  let gx = innerWidth / 2, gy = innerHeight / 2, tx = gx, ty = gy;
-  addEventListener("mousemove", (e) => { tx = e.clientX; ty = e.clientY; }, { passive: true });
-  (function glowLoop() {
-    gx += (tx - gx) * 0.08; gy += (ty - gy) * 0.08;
-    if (glow) glow.style.transform = `translate(${gx - 240}px,${gy - 240}px)`;
-    requestAnimationFrame(glowLoop);
-  })();
+  if (matchMedia("(hover:hover)").matches && glow) {
+    let gx = innerWidth / 2, gy = innerHeight / 2, tx = gx, ty = gy;
+    addEventListener("mousemove", (e) => { tx = e.clientX; ty = e.clientY; }, { passive: true });
+    (function glowLoop() {
+      gx += (tx - gx) * 0.08; gy += (ty - gy) * 0.08;
+      glow.style.transform = `translate(${gx - 240}px,${gy - 240}px)`;
+      requestAnimationFrame(glowLoop);
+    })();
+  }
 
   /* ── Mouse shine: track --mx / --my on every .shine-card ── */
   $$(".shine-card").forEach((card) => {
@@ -40,8 +42,7 @@
     if (ticking) return; ticking = true;
     requestAnimationFrame(() => {
       const y = scrollY;
-      if (heroBg && y < innerHeight * 1.2) {
-        const amt = parseFloat(heroBg.dataset.parallax || "0.12") * 100;
+      if (heroBg && matchMedia("(hover:hover)").matches && y < innerHeight * 1.2) {
         heroBg.style.transform = `translateY(${y * 0.12}px)`;
       }
       /* progress bar */

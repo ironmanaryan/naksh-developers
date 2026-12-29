@@ -28,3 +28,8 @@ Real building photo: `assets/building.jpg` (front elevation).
 Plain HTML/CSS/JS, no build step. Pages are generated from a template script;
 shared `style.css` / `script.js` across all pages. Pushes to `main` on GitHub
 auto-deploy on Vercel. Manual: `vercel --prod`
+
+Performance/mobile: all local images are WebP in `assets/`, Unsplash images use
+responsive widths + `srcset` on the hero, fonts/images are preconnected, heavy
+effects (cursor glow, parallax) are desktop-only, and `/assets/*` is served with
+1-year immutable cache. Layout is fully responsive with a mobile call/WhatsApp bar.
